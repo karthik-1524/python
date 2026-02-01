@@ -1,0 +1,151 @@
+Git Basic Commands
+
+Steps to Use Git in Your System:
+  1. Install Git software on your system.
+  2. To use Git in your working directory, enter the git init command.
+     - If no Git account is linked, you will be prompted to log in with your Git account.
+     - After that, your account credentials will be stored in the Windows Credentials Manager for future usage.
+
+------------------------------------------------------------
+
+1. Git Setup Configuration (if we want to add git credentials manually)
+   - git config --global user.name "Your GIT account Name"
+   - git config --global user.email "yourgitaccountemail@email.com"
+
+------------------------------------------------------------
+
+2. Repository Setup (if it is a new Project)
+   - Create a repository in GIT cloud.
+   - git init                        // Initialize a new git repository for your working directory (i.e. it initializes .git folder to store git history)
+   - Then do basic git commands which we can find in CLOUD GIT repo when we do first time
+
+------------------------------------------------------------
+
+3. Repository Setup (If it is already existing repo)
+   - git clone <repo_url>            // Clone a remote repository from default branch of that repo
+   - git clone -b <branch_name> <repo_url>   // Clone a remote repository from a specific branch
+
+------------------------------------------------------------
+
+4. Staging Area (Indexing Area) & Committing
+   - git status                      // Show status of current branch code from working directory code
+   - git add <file>                  // Stage a specific file
+   - git add .                       // Stage all files at a time
+   - git commit -m "message"         // Commit staged changes with a message
+
+------------------------------------------------------------
+
+5. Branching
+   - git branch                      // List current working directory working branches till now
+   - git branch <branch_name>        // Create a new branch (just creates a new branch from current working branch in Local GIT)
+   - git checkout <branch_name>      // Switch to a branch (if that branch already exists in repository)
+   - git checkout -b <branch_name>   // Create a new branch from current working branch and switch to that branch
+   - git merge <branch_name>         // Merge a particular branch information into current branch
+   - git branch -d <branch_name>     // Delete a branch
+
+------------------------------------------------------------
+
+6. Remote Repositories
+   - git remote -v                   // Give information about current working repository i.e. what actions can be performed on this repository whether we can view or edit anything else based on privileges given by repository owner
+   - git remote add origin <url>     // Add a remote repository
+   - git push -u origin <branch>     // Push branch to remote (set upstream)
+   - git push                        // Push changes to remote (by default it takes current branch)
+   - git push origin <branch_name>   // Push changes to remote (by default it takes current branch)
+   - git pull                        // Fetch data and merge data from remote (by default it takes current branch if not mentioned)
+   - git pull origin <branch_name>   // Fetch data and merge data from specific branch
+   - git fetch                       // Fetch update information regarding current repository then store that updated information in cloud tracking branch
+                                       In simple terms:
+                                       Think of git fetch as saying:
+                                       “Hey, get me all the latest updates from the remote repository, but don’t touch my local work yet.”
+                                       What it does:
+                                         Downloads:
+                                           1. New commits
+                                           2. New branches
+                                           3. Updated tags
+                                         Does NOT:
+                                           1. Merge changes into your current branch
+                                           2. Change your working directory
+                                       Example:
+                                       Suppose you’re on a branch called main, and someone pushed new commits to origin/main.
+                                       You run: git fetch
+                                       Git downloads those commits and stores them in origin/main (a remote-tracking branch).
+                                       Your local main branch remains unchanged.
+
+------------------------------------------------------------
+
+7. Undoing Changes
+   - git checkout -- <specific_file_name>  // If you have made changes in file, when you use this command then that specific file only automatically goes to last committed by losing all current working changes.
+               Use case: You made changes to a file, but haven’t staged or committed them yet, and now you want to throw away those changes.
+               ✅ It does:
+                 - Restores the file to how it was at the last commit.
+                 - Only affects the working directory.
+               For example: git checkout -- index.html
+                 - Restores index.html to the last committed version.
+
+   - git reset HEAD <file-name>           // Remove a specific file from staging area and back to working directory
+
+   - git revert <commit>                  // If we want to go back to particular commit and no commit data lost then this case we use this command 
+            This command does:
+            ✅ It does:
+              - Makes a new commit that reverses the changes made by the given commit.
+            💡 Example:
+              git revert a1b2c3d
+              - Creates a new commit that undoes the changes made in commit a1b2c3d.
+
+   - git reset --hard <commit>            // You want to completely wipe out all changes (committed + staged + working directory) and reset everything to a specific commit. All commits after this commit are gone.
+   - git reset --hard                     // Go to last commit by removing all current changes
+
+------------------------------------------------------------
+
+8. Stash (Temporary Save)
+
+   🧳 What is it?
+      git stash temporarily saves your uncommitted changes (both staged and unstaged), so you can switch branches or work on something else without losing your work.
+
+   🔹 git stash
+      → Save current changes temporarily
+
+   📌 Use when:
+      You’ve made changes but don’t want to commit them yet, and you need to switch branches or work on something else.
+
+   ✅ It does:
+      Saves:
+        1. Staged changes
+        2. Unstaged changes
+      Cleans your working directory (like you didn’t touch it)
+
+   💡 Example:
+      git stash
+      Now your working directory is clean, but your changes are safely stored in the stash.
+
+   🔹 git stash pop
+      → Apply the last stashed changes and remove them from stash
+
+   📌 Use when:
+      You’re ready to go back to your stashed work and continue editing.
+
+   ✅ It does:
+      1. Applies the most recent stash to your working directory
+      2. Removes it from the stash list
+
+   💡 Example:
+      git stash pop
+      Your previously saved changes are back in your working directory.
+
+------------------------------------------------------------
+
+Tips for Interviews:
+- Understand the difference between git fetch, pull, and clone.
+- Know how to resolve merge conflicts.
+- Be able to explain branching and merging strategies.
+- Know how to revert, reset, and undo changes safely.
+- Understand the use of .gitignore file and why it’s important.
+
+------------------------------------------------------------
+
+Quick Revision:
+- git init, git add, git commit, git status, git log, git branch, git checkout, git merge, git push, git pull, git clone
+
+------------------------------------------------------------
+
+This note is for quick revision and interview preparation. Practice these commands for confidence!
