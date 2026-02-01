@@ -1,0 +1,33 @@
+GIT:
+elements in GIT:
+REPOSITORY means project folder;
+1.remote repository :storing reposiroty in any internet server like github,,etc;
+2.local repository:storing in our own pc 
+3.staging area:
+4.working directory:The actual folder on your computer
+→ Where you create, edit, delete files
+
+
+steps ;
+1.create a folder and open it and clear its upath and type cmd it will open GIT in that folder path 
+2. to work with GIT with this new folder type git init- which means i want to initialize this folder as GIT repository
+
+imp points 
+Repositories (Repos): Store project files and their version history
+
+Version Control: Track changes, revert to earlier versions
+
+Branching: Work on features separately without affecting main code
+
+Merging: Combine changes from different branches
+
+Pull Requests (PRs): Propose and review code changes before merging
+Commit: Saved change with a message
+
+Clone: Copy of a remote repository to local system
+
+Fork: Personal copy of someone else’s repo
+
+Push: Upload local changes to GitHub
+
+Pull: Download updates from GitHub
